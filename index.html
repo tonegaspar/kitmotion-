@@ -326,8 +326,8 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     -webkit-text-stroke:1.5px rgba(139,92,246,.20);
   }
   .hero-grid{
-    position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;
-    grid-template-areas:"copy phone" "actions phone";
+    position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,720px);
+    grid-template-areas:"copy" "actions";
     column-gap:clamp(44px,6vw,84px);row-gap:0;align-content:center;
   }
   .hero-copy{grid-area:copy}
@@ -335,7 +335,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   .hero h1{margin-top:26px}
   @media(max-width:900px){
     .hero{padding-top:34px;padding-bottom:72px}
-    .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "phone" "actions";gap:34px}
+    .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "actions";gap:34px}
     .hero h1{margin-top:18px;font-size:clamp(37px,10.5vw,44px)}
     .hero .sub{margin-top:16px}
     .hero-actions .hero-cta{margin-top:2px}
@@ -559,6 +559,23 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     .demo-copy .kicker{justify-content:center}
     .demo-cta .hero-note{justify-content:center}
   }
+
+
+  /* ---------- carrossel de vídeos (único lugar dos vídeos) ---------- */
+  .vid-carousel{position:relative;margin-top:36px}
+  .vid-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:12px calc(50% - min(174px,43vw)) 28px;touch-action:pan-x pan-y}
+  .vid-track::-webkit-scrollbar{display:none}
+  .vid-slide{flex:0 0 min(348px,86vw);scroll-snap-align:center}
+  .vid-slide .demo{width:100%}
+  .vid-carousel .sound-btn{touch-action:pan-x pan-y}
+  .vid-carousel .vid-frame.with-sound{touch-action:pan-x pan-y}
+  .car-arrow{position:absolute;top:38%;z-index:6;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(19,19,42,.85);color:#fff;border:1px solid rgba(167,139,250,.6);box-shadow:0 14px 32px rgba(0,0,0,.55);cursor:pointer}
+  .car-arrow.prev{left:2px}.car-arrow.next{right:2px}
+  .car-arrow:disabled{opacity:.35}
+  @media(max-width:640px){.car-arrow{width:40px;height:40px}}
+  .car-dots{display:flex;gap:9px;justify-content:center;margin-top:2px}
+  .car-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(167,139,250,.35);cursor:pointer}
+  .car-dots button.on{background:linear-gradient(135deg,var(--violet),var(--cyan));transform:scale(1.25)}
 
   /* ---------- como funciona ---------- */
   .kicker{
@@ -819,39 +836,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       </div>
     </div>
 
-    <!--
-      ESPAÇO DA VSL: quando o vídeo curto de recepção ficar pronto,
-      é só trocar data-asset/data-poster do <video id="heroVideo">, o poster
-      e o data-preview (vídeo curto mudo em loop) abaixo pelos arquivos da VSL.
-      A prévia roda sozinha e o botão único "Toque para
-      ouvir" reinicia o vídeo real do zero, já com áudio.
-    -->
-    <div class="phone-zone" data-vsl-slot>
-      <div class="obj3d obj-hero-play" data-parallax="0.55" aria-hidden="true">
-        <div class="float"><div class="play-disc">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg>
-        </div></div>
-      </div>
-      <div class="obj3d obj-hero-cut fast" data-parallax="-0.4" aria-hidden="true">
-        <div class="float"><div class="tool-disc">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8L20 19M8.5 16.2L20 5"/></svg>
-        </div></div>
-      </div>
-
-      <div class="vid-frame" data-player>
-        <img class="vid-poster" data-asset="assets/portfolio-poster.jpg" data-eager="1" alt="" aria-hidden="true" fetchpriority="high">
-        <video class="vid-preview" data-preview="assets/portfolio-preview.mp4" data-eager="1" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
-        <video id="heroVideo" data-asset="assets/portfolio.mp4" data-audio="assets/portfolio.mp3" data-poster="assets/portfolio-poster.jpg"
-               preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
-               aria-hidden="true" tabindex="-1"></video>
-        <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
-        <div class="vid-progress" aria-hidden="true"><i data-progress-for="heroVideo"></i></div>
-      </div>
-      <button class="sound-btn" type="button" data-sound-for="heroVideo" aria-label="Ouvir o vídeo desde o início, com som">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" style="display:none"/><path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
-          <span>Toque para ouvir</span>
-        </button>
-    </div>
+    
   </div>
 </section>
 
@@ -988,13 +973,26 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       <div class="obj3d fast" data-parallax="0.15"><div class="float" style="--rot:2deg"><span class="wave-chip"><span class="wave"></span>Legenda no tempo</span></div></div>
     </div>
 
-        <div class="demo-feature" style="margin-top:36px">
-      <div class="demo-copy reveal from-left">
-        <span class="kicker">Vídeo editado pela IA</span>
-        <h2>Editado só pedindo em <span class="accent">português</span>.</h2>
-        <p class="sub">Corte, legenda e motion pedidos na conversa — sem abrir programa de edição nenhum.</p>
+        <div class="vid-carousel" id="vidCarousel">
+      <button class="car-arrow prev" type="button" aria-label="Vídeo anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="vid-track" id="vidTrack">
+        <div class="vid-slide" data-slide="0"><figure class="demo">
+<div class="vid-frame" data-player>
+        <img class="vid-poster" data-asset="assets/portfolio-poster.jpg" data-eager="1" alt="" aria-hidden="true" fetchpriority="high">
+        <video class="vid-preview" data-preview="assets/portfolio-preview.mp4" data-eager="1" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
+        <video id="heroVideo" data-asset="assets/portfolio.mp4" data-audio="assets/portfolio.mp3" data-poster="assets/portfolio-poster.jpg"
+               preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
+               aria-hidden="true" tabindex="-1"></video>
+        <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
+        <div class="vid-progress" aria-hidden="true"><i data-progress-for="heroVideo"></i></div>
       </div>
-      <figure class="demo reveal zoom">
+      <button class="sound-btn" type="button" data-sound-for="heroVideo" aria-label="Ouvir o vídeo desde o início, com som">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" style="display:none"/><path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          <span>Toque para ouvir</span>
+        </button>
+<figcaption><b>Portfólio</b> — editado pedindo pra IA.</figcaption>
+</figure></div>
+        <div class="vid-slide" data-slide="1"><figure class="demo">
           <div class="vid-frame" data-player>
             <img class="vid-poster" data-asset="assets/editor-ia-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <video class="vid-preview" data-preview="assets/editor-ia-preview.mp4" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
@@ -1009,14 +1007,49 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
               <span>Toque para ouvir</span>
             </button>
           <figcaption><b>Edição completa</b> — corte, legenda e motion pedidos na conversa.</figcaption>
-        </figure>
-      <div class="demo-cta">
+        </figure></div>
+        <div class="vid-slide" data-slide="2"><figure class="demo">
+          <div class="vid-frame" data-player>
+            <img class="vid-poster" data-asset="assets/video-2-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <video class="vid-preview" data-preview="assets/video-2-preview.mp4" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
+            <video id="demoVideo2" data-asset="assets/video-2.mp4" data-audio="assets/video-2.mp3" data-poster="assets/video-2-poster.jpg"
+                   preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
+                   aria-hidden="true" tabindex="-1"></video>
+            <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
+            <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoVideo2"></i></div>
+          </div>
+          <button class="sound-btn" type="button" data-sound-for="demoVideo2" aria-label="Ouvir o vídeo desde o início, com som">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" style="display:none"/><path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+              <span>Toque para ouvir</span>
+            </button>
+          <figcaption><b>Pronto pra postar</b> — do bruto ao vídeo final no mesmo dia.</figcaption>
+        </figure></div>
+        <div class="vid-slide" data-slide="3"><figure class="demo">
+          <div class="vid-frame" data-player>
+            <img class="vid-poster" data-asset="assets/video-3-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <video class="vid-preview" data-preview="assets/video-3-preview.mp4" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
+            <video id="demoVideo3" data-asset="assets/video-3.mp4" data-audio="assets/video-3.mp3" data-poster="assets/video-3-poster.jpg"
+                   preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
+                   aria-hidden="true" tabindex="-1"></video>
+            <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
+            <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoVideo3"></i></div>
+          </div>
+          <button class="sound-btn" type="button" data-sound-for="demoVideo3" aria-label="Ouvir o vídeo desde o início, com som">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" style="display:none"/><path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+              <span>Toque para ouvir</span>
+            </button>
+          <figcaption><b>Editor profissional</b> — gancho na tela, legenda e ritmo no tempo da fala.</figcaption>
+        </figure></div>
+      </div>
+      <button class="car-arrow next" type="button" aria-label="Próximo vídeo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="car-dots" id="carDots"></div>
+    </div>
+    <div style="text-align:center;margin-top:8px"><div class="demo-cta" style="margin-top:0">
           <a class="btn" data-cta="demo1" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <p class="hero-note"><span><b>R$ 97</b> · Garantia de 7 dias</span></p>
-        </div>
-    </div>
+        </div></div>
   </div>
 </section>
 
@@ -1136,40 +1169,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   </div>
 </section>
 
-<!-- ============ DEMO 2 (meio da página) ============ -->
-<section class="demo-sec" id="video-pronto">
-  <div class="wrap">
-    <div class="demo-feature reverse">
-      <div class="demo-copy reveal from-right">
-        <span class="kicker">Pronto pra postar</span>
-        <h2>Do bruto ao vídeo final no <span class="accent">mesmo dia</span>.</h2>
-        <p class="sub">Você grava, pede o ajuste na conversa e recebe o vídeo cortado, legendado e animado. Faltou alguma coisa? Pede de novo, ali mesmo.</p>
-      </div>
-      <figure class="demo reveal zoom">
-          <div class="vid-frame" data-player>
-            <img class="vid-poster" data-asset="assets/video-2-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <video class="vid-preview" data-preview="assets/video-2-preview.mp4" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
-            <video id="demoVideo2" data-asset="assets/video-2.mp4" data-audio="assets/video-2.mp3" data-poster="assets/video-2-poster.jpg"
-                   preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
-                   aria-hidden="true" tabindex="-1"></video>
-            <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
-            <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoVideo2"></i></div>
-          </div>
-          <button class="sound-btn" type="button" data-sound-for="demoVideo2" aria-label="Ouvir o vídeo desde o início, com som">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" style="display:none"/><path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
-              <span>Toque para ouvir</span>
-            </button>
-          <figcaption><b>Pronto pra postar</b> — do bruto ao vídeo final no mesmo dia.</figcaption>
-        </figure>
-      <div class="demo-cta">
-          <a class="btn" data-cta="demo2" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <p class="hero-note"><span><b>R$ 97</b> · Garantia de 7 dias</span></p>
-        </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ O QUE ELA FAZ ============ -->
 <section class="feats" id="o-que-faz">
@@ -1229,40 +1229,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   </div>
 </section>
 
-<!-- ============ DEMO 3 (antes do preço) ============ -->
-<section class="demo-sec" id="video-gancho">
-  <div class="wrap">
-    <div class="demo-feature">
-      <div class="demo-copy reveal from-left">
-        <span class="kicker">Gancho que prende</span>
-        <h2>Gancho grande na tela, legenda no tempo da <span class="accent">fala</span>.</h2>
-        <p class="sub">Quem passa o dedo entende o assunto nos primeiros segundos — e fica pra assistir até o fim.</p>
-      </div>
-      <figure class="demo reveal zoom">
-          <div class="vid-frame" data-player>
-            <img class="vid-poster" data-asset="assets/video-3-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <video class="vid-preview" data-preview="assets/video-3-preview.mp4" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>
-            <video id="demoVideo3" data-asset="assets/video-3.mp4" data-audio="assets/video-3.mp3" data-poster="assets/video-3-poster.jpg"
-                   preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
-                   aria-hidden="true" tabindex="-1"></video>
-            <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
-            <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoVideo3"></i></div>
-          </div>
-          <button class="sound-btn" type="button" data-sound-for="demoVideo3" aria-label="Ouvir o vídeo desde o início, com som">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" style="display:none"/><path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
-              <span>Toque para ouvir</span>
-            </button>
-          <figcaption><b>Editor profissional</b> — gancho na tela, legenda e ritmo no tempo da fala.</figcaption>
-        </figure>
-      <div class="demo-cta">
-          <a class="btn" data-cta="demo3" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <p class="hero-note"><span><b>R$ 97</b> · Garantia de 7 dias</span></p>
-        </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ PREÇO ============ -->
 <section class="price-sec" id="preco">
@@ -1902,12 +1869,13 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
      tela e pausa fora dela (sem descarregar: retoma na hora ao voltar).
      Na mesma aproximação, vídeo + áudio pré-carregam em segundo plano.
      Com movimento reduzido, fica só a miniatura — a pré-carga segue. */
+  var carouselActive=0;
   function showPreview(pv){
+    var slide=pv.closest?pv.closest(".vid-slide"):null;
+    if(slide&&parseInt(slide.dataset.slide,10)!==carouselActive){hidePreview(pv);return}
     pv.dataset.want="1";
     var frame=pv.closest(".vid-frame");
-    var real=frame?frame.querySelector("video[data-asset]"):null;
-    /* hero (data-eager): pré-carga direta ao abrir; demos: fila, uma por vez */
-    if(real){if(pv.dataset.eager)preloadRealVideo(real);else queuePreload(real)}
+    /* vídeo real só carrega quando a pessoa toca em "Toque para ouvir" */
     if(reduced)return;
     resolveAsset(pv.dataset.preview).then(function(url){
       if(pv.dataset.want!=="1")return;
@@ -1950,6 +1918,62 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   }else{
     previews.forEach(showPreview);
   }
+
+
+  /* ---- carrossel: arrastar, setas e bolinhas; trocar de slide pausa ---- */
+  (function(){
+    var track=document.getElementById("vidTrack");
+    if(!track)return;
+    var slides=Array.prototype.slice.call(track.querySelectorAll(".vid-slide"));
+    var dotsWrap=document.getElementById("carDots");
+    var prevBtn=document.querySelector(".car-arrow.prev");
+    var nextBtn=document.querySelector(".car-arrow.next");
+    var dots=slides.map(function(_,i){
+      var d=document.createElement("button");
+      d.type="button";d.setAttribute("aria-label","Ir para o vídeo "+(i+1));
+      d.addEventListener("click",function(){goTo(i)});
+      dotsWrap.appendChild(d);return d;
+    });
+    function slideLeft(i){return slides[i].offsetLeft-(track.clientWidth-slides[i].clientWidth)/2}
+    function goTo(i){
+      i=Math.max(0,Math.min(slides.length-1,i));
+      track.scrollTo({left:slideLeft(i),behavior:"smooth"});
+    }
+    function setActive(i){
+      if(i===carouselActive){syncUI();return}
+      carouselActive=i;
+      slides.forEach(function(sl,j){
+        var pv=sl.querySelector(".vid-preview");
+        var real=sl.querySelector("video[data-asset]");
+        if(j!==i){
+          if(real&&players[real.id])stopPlayer(players[real.id]);
+          if(pv)hidePreview(pv);
+        }else if(pv){showPreview(pv)}
+      });
+      syncUI();
+    }
+    function syncUI(){
+      dots.forEach(function(d,i){d.classList.toggle("on",i===carouselActive)});
+      if(prevBtn)prevBtn.disabled=carouselActive===0;
+      if(nextBtn)nextBtn.disabled=carouselActive===slides.length-1;
+    }
+    if(prevBtn)prevBtn.addEventListener("click",function(){goTo(carouselActive-1)});
+    if(nextBtn)nextBtn.addEventListener("click",function(){goTo(carouselActive+1)});
+    var ticking=false;
+    track.addEventListener("scroll",function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        ticking=false;
+        var center=track.scrollLeft+track.clientWidth/2,best=0,bestDist=1e9;
+        slides.forEach(function(sl,i){
+          var c=sl.offsetLeft+sl.clientWidth/2,dist=Math.abs(c-center);
+          if(dist<bestDist){bestDist=dist;best=i}
+        });
+        setActive(best);
+      });
+    },{passive:true});
+    syncUI();
+  })();
 
   /* ---- timeline do editor: playhead vai até o fim e REPETE enquanto visível ---- */
   var editorBody=document.getElementById("editorBody");
