@@ -20,7 +20,7 @@ s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1242039951830000');
 fbq('track','PageView');
-fbq('track','ViewContent',{content_name:'Kit Motion',value:97,currency:'BRL'});
+fbq('track','ViewContent',{content_name:'Kit Motion',value:47,currency:'BRL'});
 </script>
 <noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></noscript>
@@ -158,6 +158,13 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   }
   .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:none;box-shadow:0 0 0 4px rgba(34,211,238,.18)}
   .chip svg{flex:none}
+   .promo-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+   .promo-chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;letter-spacing:.01em;color:#fff;background:linear-gradient(135deg,#f97316,#ef4444);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(239,68,68,.38);animation:promoPulse 1.6s ease-in-out infinite}
+   .promo-chip.alt{background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 10px 26px rgba(219,39,119,.34)}
+   @keyframes promoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+   .price-card .promo-row{justify-content:center;margin:0 0 18px}
+   .price-old{font-size:17px;font-weight:800;opacity:.85;margin-top:10px}
+   .price-old s{text-decoration-thickness:2.5px}
 
   /* ---------- objetos 3D suavizados de edição ---------- */
   .obj3d{position:absolute;z-index:3;pointer-events:none;will-change:transform}
@@ -805,6 +812,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="chip"><span class="dot"></span> Edite seu vídeo conversando com a IA</span>
+       <div class="promo-row"><span class="promo-chip">🔥 Promoção especial de lançamento</span><span class="promo-chip alt">⏰ Só hoje: de R$ 97 por R$ 47</span></div>
       <h1>Grave e edite no <span class="hl">mesmo dia</span>.</h1>
       <p class="sub">O Kit Motion é um arquivo que você solta na sua IA e ela assume a edição dos seus vídeos. Você pede em português, como pediria pra uma pessoa — ela corta, legenda e anima.</p>
     </div>
@@ -817,7 +825,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       </div>
       <p class="hero-note">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span><b>R$ 97</b> · Garantia de 7 dias</span>
+        <span>De <s>R$ 97</s> por <b>R$ 47 só hoje</b> · Garantia de 7 dias</span>
       </p>
       <div class="hero-chips">
         <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Você pede em português, a IA edita</span>
@@ -1048,7 +1056,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
           <a class="btn" data-cta="demo1" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <p class="hero-note"><span><b>R$ 97</b> · Garantia de 7 dias</span></p>
+          <p class="hero-note"><span>De <s>R$ 97</s> por <b>R$ 47 só hoje</b> · Garantia de 7 dias</span></p>
         </div></div>
   </div>
 </section>
@@ -1164,7 +1172,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       <a class="btn" data-cta="como-funciona" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <p class="hero-note"><span><b>R$ 97</b> · Garantia de 7 dias</span></p>
+      <p class="hero-note"><span>De <s>R$ 97</s> por <b>R$ 47 só hoje</b> · Garantia de 7 dias</span></p>
     </div>
   </div>
 </section>
@@ -1224,7 +1232,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       <a class="btn" data-cta="meio" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <p class="hero-note" style="justify-content:center"><span><b>R$ 97</b> · Garantia de 7 dias</span></p>
+      <p class="hero-note" style="justify-content:center"><span>De <s>R$ 97</s> por <b>R$ 47 só hoje</b> · Garantia de 7 dias</span></p>
     </div>
   </div>
 </section>
@@ -1275,9 +1283,11 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
         </div></div>
       </div>
       <div class="price-card reveal zoom" data-delay="1">
+        <div class="promo-row"><span class="promo-chip">🔥 Promoção de lançamento</span><span class="promo-chip alt">⏰ Só hoje</span></div>
         <p class="kit">Kit Motion</p>
-        <p class="price"><small>R$</small>97</p>
-        <p class="price-sub">Pagamento único · Garantia de 7 dias</p>
+        <p class="price-old">De <s>R$ 97</s> por apenas</p>
+        <p class="price"><small>R$</small>47</p>
+        <p class="price-sub">Pagamento único · Garantia de 7 dias<br>Amanhã volta pra R$ 97</p>
         <a class="btn dark" data-cta="preco" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -1306,7 +1316,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       <a class="btn" data-cta="faq" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <p class="hero-note"><span><b>R$ 97</b> · Garantia de 7 dias</span></p>
+      <p class="hero-note"><span>De <s>R$ 97</s> por <b>R$ 47 só hoje</b> · Garantia de 7 dias</span></p>
     </div>
 
     <div id="faqList">
@@ -1319,7 +1329,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
         <div class="panel"><p>Você recebe acesso à área de membros com uma aula única: nela estão o Kit-Motion.zip pra baixar e o vídeo tutorial mostrando como instalar e fazer a primeira edição.</p></div>
       </div>
       <div class="faq reveal" data-delay="3">
-        <button aria-expanded="false">Preciso pagar alguma coisa além dos R$ 97? <span class="plus">+</span></button>
+        <button aria-expanded="false">Preciso pagar alguma coisa além dos R$ 47? <span class="plus">+</span></button>
         <div class="panel"><p>Você precisa de uma conta paga do ChatGPT (o Plus já serve) ou do Claude, porque é a sua IA que faz a edição. Essa assinatura é paga à parte, direto com a empresa da IA.</p></div>
       </div>
       <div class="faq reveal" data-delay="4">
@@ -1359,7 +1369,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       <a class="btn dark" data-cta="final" href="https://pay.kiwify.com.br/FxrgJvf">Quero o Kit Motion
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <span class="price-note">R$ 97 · Garantia de 7 dias</span>
+      <span class="price-note">🔥 Só hoje: de <s>R$ 97</s> por R$ 47 · Garantia de 7 dias</span>
     </div>
   </div>
 </section>
@@ -1499,7 +1509,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     link.dataset.pixelBound="1";
     link.addEventListener("click",function(){
       if(typeof window.fbq==="function"){
-        window.fbq("track","InitiateCheckout",{content_name:"Kit Motion",value:97,currency:"BRL"});
+        window.fbq("track","InitiateCheckout",{content_name:"Kit Motion",value:47,currency:"BRL"});
       }
       trackCustom("CliqueCTA",{posicao:link.dataset.cta||"cta"});
     });
