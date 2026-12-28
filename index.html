@@ -1574,6 +1574,19 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     var p;
     if(!canDecode){
       p={then:function(f){f(path)}};
+    }else if(/\.mp4$/i.test(path)){
+      /* videos sobem em partes base64 (limite de tamanho da integracao) */
+      var counts={"assets/video-2.mp4":3,"assets/editor-ia.mp4":5,"assets/portfolio.mp4":5,"assets/video-3.mp4":4};
+      var total=counts[path]||0, jobs=[];
+      for(var i=1;i<=total;i++)(function(i){
+        jobs.push(fetch(path+"."+i).then(function(r){
+          if(!r.ok)throw new Error("HTTP "+r.status);
+          return r.text();
+        }));
+      })(i);
+      p=Promise.all(jobs).then(function(texts){
+        return b64ToObjectUrl(texts.join(""),mimeForAsset(path));
+      }).catch(function(){return path});
     }else{
       /* sondagem leve: os primeiros bytes dizem se e texto base64 ou binario */
       p=fetch(path,{headers:{Range:"bytes=0-2047"}}).then(function(r){
