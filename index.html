@@ -816,7 +816,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
 
     <!--
       ESPAÇO DA VSL: quando o vídeo curto de recepção ficar pronto,
-      é só trocar src/poster do <video id="heroVideo">, o poster
+      é só trocar data-asset/data-poster do <video id="heroVideo">, o poster
       e o data-anim (WebP animado) abaixo pelos arquivos da VSL.
       A prévia animada roda sozinha e o botão único "Toque para
       ouvir" reinicia o vídeo real do zero, já com áudio.
@@ -834,10 +834,10 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       </div>
 
       <div class="vid-frame" data-player>
-        <img class="vid-poster" src="assets/video-2-poster.jpg" alt="" aria-hidden="true" fetchpriority="high">
+        <img class="vid-poster" data-asset="assets/video-2-poster.jpg" data-eager="1" alt="" aria-hidden="true" fetchpriority="high">
         <img class="vid-anim" data-anim="assets/video-2.webp" data-eager="1" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
-        <video id="heroVideo" src="assets/video-2.mp4" poster="assets/video-2-poster.jpg"
-               preload="metadata" loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
+        <video id="heroVideo" data-asset="assets/video-2.mp4" data-poster="assets/video-2-poster.jpg"
+               preload="none" loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                aria-label="Vídeo editado com o Kit Motion"></video>
         <div class="vid-progress" aria-hidden="true"><i data-progress-for="heroVideo"></i></div>
       </div>
@@ -893,15 +893,15 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
             <span class="track-label"><i style="background:var(--violet)"></i>Vídeo</span>
             <div class="track-lane">
               <div class="clip vid" data-start="0" style="left:0;width:34%">
-                <img src="assets/video-2-poster.jpg" alt="" loading="lazy" decoding="async"><img src="assets/editor-ia-poster.jpg" alt="" loading="lazy" decoding="async"><img src="assets/portfolio-poster.jpg" alt="" loading="lazy" decoding="async">
+                <img data-asset="assets/video-2-poster.jpg" alt="" loading="lazy" decoding="async"><img data-asset="assets/editor-ia-poster.jpg" alt="" loading="lazy" decoding="async"><img data-asset="assets/portfolio-poster.jpg" alt="" loading="lazy" decoding="async">
                 <span class="clip-name">gancho.mp4</span>
               </div>
               <div class="clip vid" data-start="35" style="left:35%;width:38%">
-                <img src="assets/editor-ia-poster.jpg" alt="" loading="lazy" decoding="async"><img src="assets/video-2-poster.jpg" alt="" loading="lazy" decoding="async"><img src="assets/portfolio-poster.jpg" alt="" loading="lazy" decoding="async">
+                <img data-asset="assets/editor-ia-poster.jpg" alt="" loading="lazy" decoding="async"><img data-asset="assets/video-2-poster.jpg" alt="" loading="lazy" decoding="async"><img data-asset="assets/portfolio-poster.jpg" alt="" loading="lazy" decoding="async">
                 <span class="clip-name">fala_principal.mp4</span>
               </div>
               <div class="clip vid" data-start="74" style="left:74%;width:26%">
-                <img src="assets/portfolio-poster.jpg" alt="" loading="lazy" decoding="async"><img src="assets/video-2-poster.jpg" alt="" loading="lazy" decoding="async">
+                <img data-asset="assets/portfolio-poster.jpg" alt="" loading="lazy" decoding="async"><img data-asset="assets/video-2-poster.jpg" alt="" loading="lazy" decoding="async">
                 <span class="clip-name">cta.mp4</span>
               </div>
             </div>
@@ -990,9 +990,9 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       </div>
       <figure class="demo reveal zoom">
           <div class="vid-frame" data-player>
-            <img class="vid-poster" src="assets/editor-ia-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="vid-poster" data-asset="assets/editor-ia-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <img class="vid-anim" data-anim="assets/editor-ia.webp" decoding="async" alt="" aria-hidden="true">
-            <video id="demoEditor" src="assets/editor-ia.mp4" poster="assets/editor-ia-poster.jpg"
+            <video id="demoEditor" data-asset="assets/editor-ia.mp4" data-poster="assets/editor-ia-poster.jpg"
                    preload="none" loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                    aria-label="Vídeo de demonstração editado com o Kit Motion"></video>
             <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoEditor"></i></div>
@@ -1140,9 +1140,9 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       </div>
       <figure class="demo reveal zoom">
           <div class="vid-frame" data-player>
-            <img class="vid-poster" src="assets/portfolio-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="vid-poster" data-asset="assets/portfolio-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <img class="vid-anim" data-anim="assets/portfolio.webp" decoding="async" alt="" aria-hidden="true">
-            <video id="demoPortfolio" src="assets/portfolio.mp4" poster="assets/portfolio-poster.jpg"
+            <video id="demoPortfolio" data-asset="assets/portfolio.mp4" data-poster="assets/portfolio-poster.jpg"
                    preload="none" loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                    aria-label="Vídeo de portfólio editado com o Kit Motion"></video>
             <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoPortfolio"></i></div>
@@ -1232,9 +1232,9 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       </div>
       <figure class="demo reveal zoom">
           <div class="vid-frame" data-player>
-            <img class="vid-poster" src="assets/video-3-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="vid-poster" data-asset="assets/video-3-poster.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <img class="vid-anim" data-anim="assets/video-3.webp" decoding="async" alt="" aria-hidden="true">
-            <video id="demoVideo3" src="assets/video-3.mp4" poster="assets/video-3-poster.jpg"
+            <video id="demoVideo3" data-asset="assets/video-3.mp4" data-poster="assets/video-3-poster.jpg"
                    preload="none" loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                    aria-label="Vídeo editado com o Kit Motion, com gancho de editor de vídeos profissional"></video>
             <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoVideo3"></i></div>
@@ -1529,6 +1529,100 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     });
   });
 
+  /* ---- assets em base64 (publicação no GitHub) ----
+     A integração do GitHub só sobe texto UTF-8, então lá os arquivos de
+     assets/ são o binário codificado em base64, com o mesmo nome. Aqui a
+     página busca o arquivo como texto, decodifica pra Blob e usa uma URL
+     de objeto onde antes ia o caminho direto (miniaturas/posters, prévias
+     animadas e o vídeo real no toque). Se o arquivo já for o binário de
+     verdade (prévia local), a sondagem detecta e mantém o caminho direto;
+     qualquer falha de decodificação cai no caminho direto também. O
+     resultado fica em cache: cada asset baixa e decodifica uma vez só. */
+  var assetCache={};
+  var canDecode=("fetch" in window)&&("Promise" in window)&&("atob" in window)&&("Blob" in window)&&!!(window.URL&&URL.createObjectURL);
+  function mimeForAsset(path){
+    if(/\.mp4$/i.test(path))return "video/mp4";
+    if(/\.webp$/i.test(path))return "image/webp";
+    if(/\.jpe?g$/i.test(path))return "image/jpeg";
+    if(/\.png$/i.test(path))return "image/png";
+    return "application/octet-stream";
+  }
+  function b64ToObjectUrl(text,mime){
+    var clean=text.replace(/\s+/g,"");
+    if(clean.length<16||!/^[A-Za-z0-9+/]+={0,2}$/.test(clean))throw new Error("base64 invalido");
+    while(clean.length%4)clean+="=";
+    var parts=[],CH=1<<20; /* multiplo de 4: decodifica em pedacos */
+    for(var i=0;i<clean.length;i+=CH){
+      var bin=atob(clean.slice(i,i+CH));
+      var bytes=new Uint8Array(bin.length);
+      for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+      parts.push(bytes);
+    }
+    /* confere a assinatura do formato; se nao bater, nao era o asset em base64 */
+    var h=parts[0];
+    function tag(o,t){for(var k=0;k<t.length;k++)if(h[o+k]!==t.charCodeAt(k))return false;return true}
+    var ok=mime==="image/jpeg"?(h[0]===0xFF&&h[1]===0xD8)
+      :mime==="image/webp"?(tag(0,"RIFF")&&tag(8,"WEBP"))
+      :mime==="video/mp4"?tag(4,"ftyp")
+      :mime==="image/png"?(h[0]===0x89&&tag(1,"PNG"))
+      :true;
+    if(!ok)throw new Error("assinatura nao confere");
+    return URL.createObjectURL(new Blob(parts,{type:mime}));
+  }
+  function resolveAsset(path){
+    if(assetCache[path])return assetCache[path];
+    var p;
+    if(!canDecode){
+      p={then:function(f){f(path)}};
+    }else{
+      /* sondagem leve: os primeiros bytes dizem se e texto base64 ou binario */
+      p=fetch(path,{headers:{Range:"bytes=0-2047"}}).then(function(r){
+        if(r.status!==200&&r.status!==206)throw new Error("HTTP "+r.status);
+        return r.text().then(function(t){return{status:r.status,text:t}});
+      }).then(function(o){
+        var head=o.text.replace(/\s+/g,"").slice(0,64);
+        if(!/^[A-Za-z0-9+/=]{16,}$/.test(head))return path; /* binario: caminho direto */
+        if(o.status===206){
+          return fetch(path).then(function(r){
+            if(!r.ok)throw new Error("HTTP "+r.status);
+            return r.text();
+          }).then(function(full){return b64ToObjectUrl(full,mimeForAsset(path))});
+        }
+        return b64ToObjectUrl(o.text,mimeForAsset(path)); /* servidor ignorou o Range */
+      }).catch(function(){return path});
+    }
+    assetCache[path]=p;
+    return p;
+  }
+
+  /* miniaturas e posters (data-asset): hero na hora, o resto perto da tela */
+  var assetImgs=Array.prototype.slice.call(document.querySelectorAll("img[data-asset]"));
+  function loadAssetImg(img){
+    if(img.dataset.assetLoaded)return;
+    img.dataset.assetLoaded="1";
+    img.addEventListener("error",function(){
+      var cur=img.getAttribute("src")||"";
+      if(cur.indexOf("blob:")===0)img.setAttribute("src",img.dataset.asset);
+    });
+    resolveAsset(img.dataset.asset).then(function(url){
+      img.src=url;
+      var frame=img.closest?img.closest(".vid-frame"):null;
+      var v=frame?frame.querySelector("video[data-poster]"):null;
+      if(v&&v.dataset.poster===img.dataset.asset)v.poster=url;
+    });
+  }
+  assetImgs.forEach(function(img){if(img.dataset.eager)loadAssetImg(img)});
+  if("IntersectionObserver" in window){
+    var pio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){loadAssetImg(e.target);pio.unobserve(e.target)}
+      });
+    },{rootMargin:"300px 0px"});
+    assetImgs.forEach(function(img){if(!img.dataset.eager)pio.observe(img)});
+  }else{
+    assetImgs.forEach(loadAssetImg);
+  }
+
   /* ---- vídeos: prévia animada em imagem; o <video> real só entra no toque ----
      Na webview do celular, <video> tocando sozinho ganha controles nativos
      e salta pra tela cheia. Por isso a prévia é um WebP animado (imagem):
@@ -1597,25 +1691,36 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     });
     if(v.muted||v.paused){
       /* o toque troca a prévia pelo vídeo real e reinicia do zero, já com áudio.
-         O src já vem no HTML (preload=metadata), então o play é imediato. */
+         O arquivo (base64 no GitHub) só baixa e decodifica agora, no toque;
+         nas próximas vezes já está em cache e o play é imediato. */
       forceInline(v);
       var frame=v.closest(".vid-frame");
       if(frame){frame.classList.remove("fallback");frame.classList.add("with-sound")}
-      try{v.currentTime=0}catch(e){}
       v.muted=false;
       v.volume=1;
       v.dataset.loading="1";
       syncSoundBtn(v);
-      var pr=null;
-      try{pr=v.play()}catch(e){pr=null}
-      if(pr&&pr.then){
-        pr.then(function(){v.dataset.loading="";syncSoundBtn(v)})
-          .catch(function(){showInlineControls(v)});
+      var startPlayback=function(){
+        try{v.currentTime=0}catch(e){}
+        var pr=null;
+        try{pr=v.play()}catch(e){pr=null}
+        if(pr&&pr.then){
+          pr.then(function(){v.dataset.loading="";syncSoundBtn(v)})
+            .catch(function(){showInlineControls(v)});
+        }
+        /* rede lenta/webview travada: se em 5s não começou, controles inline */
+        setTimeout(function(){
+          if(v.dataset.loading==="1"&&v.paused)showInlineControls(v);
+        },5000);
+      };
+      if(v.dataset.ready==="1"){
+        startPlayback();
+      }else{
+        resolveAsset(v.dataset.asset).then(function(url){
+          if(v.dataset.ready!=="1"){v.src=url;v.dataset.ready="1"}
+          startPlayback();
+        });
       }
-      /* rede lenta/webview travada: se em 5s não começou, controles inline */
-      setTimeout(function(){
-        if(v.dataset.loading==="1"&&v.paused)showInlineControls(v);
-      },5000);
       trackCustom("VideoComSom",{video:v.id});
     }else{
       stopRealVideo(v);
@@ -1658,21 +1763,31 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
      (para de decodificar e economiza bateria/dados). Com movimento reduzido,
      fica só a miniatura. */
   if(!reduced){
+    var showAnim=function(img){
+      img.dataset.want="1";
+      resolveAsset(img.dataset.anim).then(function(url){
+        if(img.dataset.want==="1")img.setAttribute("src",url);
+      });
+    };
+    var hideAnim=function(img){
+      img.dataset.want="";
+      img.classList.remove("loaded");
+      img.removeAttribute("src");
+    };
     animImgs.forEach(function(img){
       img.addEventListener("load",function(){img.classList.add("loaded")});
+      img.addEventListener("error",function(){
+        var cur=img.getAttribute("src")||"";
+        if(cur.indexOf("blob:")===0&&img.dataset.want==="1")img.setAttribute("src",img.dataset.anim);
+      });
       /* hero: prévia carrega de imediato; as demais só perto da tela (abaixo) */
-      if(img.dataset.eager&&!img.getAttribute("src"))img.setAttribute("src",img.dataset.anim);
+      if(img.dataset.eager)showAnim(img);
     });
     if("IntersectionObserver" in window){
       var aio=new IntersectionObserver(function(es){
         es.forEach(function(e){
-          var img=e.target;
-          if(e.isIntersecting){
-            if(!img.getAttribute("src"))img.setAttribute("src",img.dataset.anim);
-          }else{
-            img.classList.remove("loaded");
-            img.removeAttribute("src");
-          }
+          if(e.isIntersecting)showAnim(e.target);
+          else hideAnim(e.target);
         });
       },{rootMargin:"300px 0px"});
       animImgs.forEach(function(img){aio.observe(img)});
@@ -1684,7 +1799,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
       },{threshold:.1});
       allVideos.forEach(function(v){vio.observe(v)});
     }else{
-      animImgs.forEach(function(img){img.setAttribute("src",img.dataset.anim)});
+      animImgs.forEach(showAnim);
     }
   }
 
