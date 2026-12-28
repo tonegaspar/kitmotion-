@@ -363,11 +363,11 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   }
   @media(max-width:900px){.phone-zone .vid-frame{box-shadow:0 24px 48px rgba(0,0,0,.6)}}
   .vid-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0d0d1c;pointer-events:none;touch-action:pan-y;z-index:2;opacity:0;transition:opacity .35s ease}
-  /* o vídeo real roda mudo e oculto; quem aparece é o canvas desenhando
-     os quadros dele dentro da moldura + áudio em faixa separada. Assim
-     nenhuma webview abre o player nativo em tela cheia. */
-  .vid-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .35s ease;pointer-events:none;background:#0d0d1c}
-  .vid-frame.with-sound .vid-canvas{opacity:1}
+  /* o vídeo real toca DIRETO e visível dentro da moldura, mudo e sem
+     controles nativos; o som vem da faixa de áudio separada (mp3)
+     sincronizada. Sem vídeo audível e com playsinline, nenhuma
+     webview abre o player nativo em tela cheia. */
+  .vid-frame.with-sound video[data-asset]{opacity:1}
   .vid-frame.with-sound{pointer-events:auto;cursor:pointer}
   .vid-state{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;background:rgba(7,7,15,.28)}
   .vid-frame.paused-state .vid-state{opacity:1}
@@ -844,7 +844,6 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
         <video id="heroVideo" data-asset="assets/portfolio.mp4" data-audio="assets/portfolio.mp3" data-poster="assets/portfolio-poster.jpg"
                preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                aria-hidden="true" tabindex="-1"></video>
-        <canvas class="vid-canvas" aria-hidden="true"></canvas>
         <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
         <div class="vid-progress" aria-hidden="true"><i data-progress-for="heroVideo"></i></div>
       </div>
@@ -1002,7 +1001,6 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
             <video id="demoEditor" data-asset="assets/editor-ia.mp4" data-audio="assets/editor-ia.mp3" data-poster="assets/editor-ia-poster.jpg"
                    preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                    aria-hidden="true" tabindex="-1"></video>
-            <canvas class="vid-canvas" aria-hidden="true"></canvas>
             <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
             <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoEditor"></i></div>
           </div>
@@ -1154,7 +1152,6 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
             <video id="demoVideo2" data-asset="assets/video-2.mp4" data-audio="assets/video-2.mp3" data-poster="assets/video-2-poster.jpg"
                    preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                    aria-hidden="true" tabindex="-1"></video>
-            <canvas class="vid-canvas" aria-hidden="true"></canvas>
             <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
             <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoVideo2"></i></div>
           </div>
@@ -1248,7 +1245,6 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
             <video id="demoVideo3" data-asset="assets/video-3.mp4" data-audio="assets/video-3.mp3" data-poster="assets/video-3-poster.jpg"
                    preload="none" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"
                    aria-hidden="true" tabindex="-1"></video>
-            <canvas class="vid-canvas" aria-hidden="true"></canvas>
             <div class="vid-state" aria-hidden="true"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M8 4.5v15l13-7.5z" fill="#fff"/></svg></span></div>
             <div class="vid-progress" aria-hidden="true"><i data-progress-for="demoVideo3"></i></div>
           </div>
@@ -1589,7 +1585,7 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     var p;
     /* videos reais sobem em partes base64 (limite de tamanho da integracao);
        as previas curtas e os audios mp3 vao em arquivo unico e caem na sondagem abaixo */
-    var partCounts={"assets/video-2.mp4":3,"assets/editor-ia.mp4":5,"assets/portfolio.mp4":5,"assets/video-3.mp4":4};
+    var partCounts={"assets/video-2.mp4":8,"assets/editor-ia.mp4":9,"assets/portfolio.mp4":9,"assets/video-3.mp4":9};
     if(!canDecode){
       p={then:function(f){f(path)}};
     }else if(partCounts[path]){
@@ -1655,14 +1651,14 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   /* ---- vídeos: prévia muda em loop + som dentro da moldura, sem player nativo ----
      A prévia (leve, ~200KB, sem áudio) toca sozinha dentro da moldura,
      inline, sem controles e sem capturar toque — o scroll passa direto.
-     Ao tocar "Toque para ouvir", NADA de <video> com som: o vídeo real
-     roda mudo e oculto, um <canvas> na moldura desenha os quadros dele
+     Ao tocar "Toque para ouvir", o vídeo real toca DIRETO e visível na
+     moldura, mudo e sem controles nativos (controls sempre desligado),
      e o áudio toca numa faixa separada (mp3), sincronizada. Sem vídeo
-     audível, nenhuma webview abre o player nativo em tela cheia.
-     Vídeo e áudio pré-carregam em segundo plano quando a moldura se
-     aproxima da tela, então o clique começa quase na hora. O mesmo
-     botão pausa/continua; tocar na moldura também. Hero primeiro;
-     demos conforme o scroll. */
+     audível e com playsinline, nenhuma webview abre o player nativo em
+     tela cheia; se tentar (webkitbeginfullscreen), sai na hora.
+     Pré-carga em segundo plano: só o hero ao abrir; as demos conforme o
+     scroll se aproxima, uma de cada vez — então o clique começa quase
+     na hora. O mesmo botão pausa/continua; tocar na moldura também. */
   var allVideos=Array.prototype.slice.call(document.querySelectorAll("video[data-asset]"));
   var previews=Array.prototype.slice.call(document.querySelectorAll(".vid-preview[data-preview]"));
   var players={};
@@ -1744,6 +1740,28 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     return p.preloadPromise;
   }
 
+  /* fila de pré-carga das demos: uma de cada vez, pra não disputar a
+     rede com o hero nem entre si. O hero pré-carrega direto ao abrir;
+     toque do usuário numa demo ainda na fila fura a fila (startWithSound
+     chama preloadRealVideo direto) e a fila espera essa pré-carga acabar. */
+  var preloadQueue=[],preloadBusy=false;
+  function queuePreload(v){
+    var p=players[v.id];
+    if(!p||p.preloadPromise)return;
+    if(preloadQueue.indexOf(v)===-1)preloadQueue.push(v);
+    pumpPreloadQueue();
+  }
+  function pumpPreloadQueue(){
+    if(preloadBusy)return;
+    var v=preloadQueue.shift();
+    if(!v)return;
+    preloadBusy=true;
+    preloadRealVideo(v).then(function(){
+      preloadBusy=false;
+      pumpPreloadQueue();
+    });
+  }
+
   function playPreview(pv){
     var frame=pv.closest(".vid-frame");
     if(frame&&frame.classList.contains("with-sound"))return;
@@ -1753,21 +1771,9 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     if(pr&&pr.catch)pr.catch(function(){});
   }
 
-  /* desenha o quadro atual do vídeo oculto no canvas, cobrindo a moldura */
-  function drawFrame(p){
-    var v=p.v;
-    if(!p.ctx||v.readyState<2||!v.videoWidth)return;
-    var r=p.frame.getBoundingClientRect();
-    var dpr=Math.min(2,window.devicePixelRatio||1);
-    var w=Math.max(2,Math.round(r.width*dpr)),h=Math.max(2,Math.round(r.height*dpr));
-    if(p.canvas.width!==w||p.canvas.height!==h){p.canvas.width=w;p.canvas.height=h}
-    var scale=Math.max(w/v.videoWidth,h/v.videoHeight);
-    var dw=v.videoWidth*scale,dh=v.videoHeight*scale;
-    p.ctx.drawImage(v,(w-dw)/2,(h-dh)/2,dw,dh);
-  }
+  /* enquanto toca: barra de progresso + sincronia com o áudio */
   function tick(p){
     if(p.state!=="playing")return;
-    drawFrame(p);
     if(p.audio&&p.audio.duration&&p.fill){
       p.fill.style.width=(p.audio.currentTime/p.audio.duration*100)+"%";
     }
@@ -1825,7 +1831,6 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
   }
   function pausePlayer(p){
     if(p.state!=="playing")return;
-    drawFrame(p); /* congela o quadro atual na moldura */
     p.state="paused";
     if(p.raf)cancelAnimationFrame(p.raf);
     if(p.audio)p.audio.pause();
@@ -1867,10 +1872,8 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     v.muted=true;
     v.loop=false;
     var frame=v.closest(".vid-frame");
-    var canvas=frame?frame.querySelector(".vid-canvas"):null;
     var p={
-      v:v,frame:frame,canvas:canvas,
-      ctx:canvas?canvas.getContext("2d"):null,
+      v:v,frame:frame,
       audio:null,audioReady:false,preloadPromise:null,
       state:"idle",raf:null,fired:false,
       fill:document.querySelector('[data-progress-for="'+v.id+'"]')
@@ -1903,7 +1906,8 @@ src="https://www.facebook.com/tr?id=1242039951830000&ev=PageView&noscript=1"/></
     pv.dataset.want="1";
     var frame=pv.closest(".vid-frame");
     var real=frame?frame.querySelector("video[data-asset]"):null;
-    if(real)preloadRealVideo(real);
+    /* hero (data-eager): pré-carga direta ao abrir; demos: fila, uma por vez */
+    if(real){if(pv.dataset.eager)preloadRealVideo(real);else queuePreload(real)}
     if(reduced)return;
     resolveAsset(pv.dataset.preview).then(function(url){
       if(pv.dataset.want!=="1")return;
